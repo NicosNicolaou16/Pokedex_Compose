@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 rootProject.name = "Pokedex_Compose"
 include(":app")
 include(":baselineprofile")
+project(":baselineprofile").projectDir = file("baselineProfile")
