@@ -16,6 +16,7 @@ android {
     namespace = "com.nicos.pokedex_compose"
     buildToolsVersion = "37.0.0"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.nicos.pokedex_compose"
@@ -60,7 +61,6 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
-    compileSdkMinor = 2
 }
 
 room3 {
