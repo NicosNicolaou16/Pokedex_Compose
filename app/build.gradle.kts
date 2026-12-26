@@ -61,6 +61,15 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    testOptions {
+        unitTests.all {
+            // MockK (Byte Buddy) loads an agent at runtime. This hides the JVM warnings about it.
+            it.jvmArgs("-XX:+EnableDynamicAgentLoading")
+            if (JavaVersion.current() >= JavaVersion.VERSION_24) {
+                it.jvmArgs("--sun-misc-unsafe-memory-access=allow")
+            }
+        }
+    }
 }
 
 room3 {
