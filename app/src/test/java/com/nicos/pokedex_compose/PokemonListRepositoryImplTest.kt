@@ -1,9 +1,10 @@
-package com.nicos.pokedex_compose.data.repository_impl
+package com.nicos.pokedex_compose
 
 import android.text.TextUtils
 import com.nicos.pokedex_compose.data.network.PokemonService
 import com.nicos.pokedex_compose.data.network.dto.PokemonDto
 import com.nicos.pokedex_compose.data.network.pokemon_response_model.PokemonResponse
+import com.nicos.pokedex_compose.data.repository_impl.PokemonListRepositoryImpl
 import com.nicos.pokedex_compose.data.room_database.entities.PokemonEntity
 import com.nicos.pokedex_compose.data.room_database.entities.daos.PokemonDao
 import com.nicos.pokedex_compose.data.room_database.init_database.MyRoomDatabase
