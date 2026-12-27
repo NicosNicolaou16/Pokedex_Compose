@@ -131,6 +131,8 @@ dependencies {
     implementation(libs.dagger.android)
     ksp(libs.dagger.compiler)
     ksp(libs.hilt.compiler)
+    // Hilt 2.61 can't read Kotlin 2.5 metadata by itself
+    ksp(libs.kotlin.metadata.jvm)
     // Palette
     implementation(libs.androidx.palette.ktx)
     // Navigation 3
