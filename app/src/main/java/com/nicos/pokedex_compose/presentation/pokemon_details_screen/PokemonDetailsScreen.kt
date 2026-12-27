@@ -78,8 +78,8 @@ fun SharedTransitionScope.PokemonDetailsScreen(
             imageUrl = imageUrl,
             name = name
         )
+        pokemonDetailsViewModel.offline(imageUrl = imageUrl, name = name)
     }
-    pokemonDetailsViewModel.offline(imageUrl = imageUrl, name = name)
     Scaffold(
         topBar = {
             CustomToolbar(
