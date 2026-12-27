@@ -8,6 +8,6 @@ class Navigator(val state: NavigationState) {
     }
 
     fun goBack() {
-        state.stacksInUse.removeLastOrNull()
+        if (state.stacksInUse.size > 1) state.stacksInUse.removeLastOrNull()
     }
 }
