@@ -86,4 +86,15 @@ class PokemonDetailsViewModelTest {
 
         assertEquals(3, viewModel.pokemonDetailsState.value.pokemonDetailsDataModelList.size)
     }
+
+    @Test
+    fun offlineWithoutCache_keepsLoadingWithoutItems() = runTest {
+        coEvery { repository.offline("pikachu") } returns flowOf(Resource.Success(null))
+
+        viewModel.offline("image", "pikachu").join()
+
+        val state = viewModel.pokemonDetailsState.value
+        assertTrue(state.isLoading)
+        assertTrue(state.pokemonDetailsDataModelList.isEmpty())
+    }
 }
