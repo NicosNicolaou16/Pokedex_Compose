@@ -50,6 +50,7 @@ import coil3.request.fallback
 import com.nicos.percentageswithanimationcompose.LinearPercentage
 import com.nicos.percentageswithanimationcompose.enums.LeftAndRightText
 import com.nicos.pokedex_compose.presentation.generic_compose_views.CustomToolbar
+import com.nicos.pokedex_compose.presentation.generic_compose_views.ShowDialog
 import com.nicos.pokedex_compose.presentation.pokemon_details_screen.models.PokemonDetailsDataModel
 import com.nicos.pokedex_compose.presentation.pokemon_details_screen.models.PokemonDetailsViewTypes
 import com.nicos.pokedex_compose.utils.extensions.colorToInt
@@ -107,9 +108,13 @@ fun SharedTransitionScope.DetailsScreen(
     animatedVisibilityScope: AnimatedVisibilityScope,
     color: MutableIntState,
 ) {
-    val pokemonDetailsDataModelList =
-        pokemonDetailsViewModel.pokemonDetailsState.collectAsState().value.pokemonDetailsDataModelList
+    val state = pokemonDetailsViewModel.pokemonDetailsState.collectAsState().value
+    val pokemonDetailsDataModelList = state.pokemonDetailsDataModelList
 
+    if (!state.error.isNullOrEmpty()) ShowDialog(
+        title = stringResource(com.nicos.pokedex_compose.R.string.error),
+        message = state.error
+    )
 
     Box(modifier = Modifier.background(Color(color.intValue))) {
         LazyColumn(modifier = Modifier.padding(top = paddingValues.calculateTopPadding())) {
