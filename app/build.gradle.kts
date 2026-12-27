@@ -16,6 +16,7 @@ android {
     namespace = "com.nicos.pokedex_compose"
     buildToolsVersion = "37.0.0"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.nicos.pokedex_compose"
@@ -60,6 +61,15 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    testOptions {
+        unitTests.all {
+            // MockK (Byte Buddy) loads an agent at runtime. This hides the JVM warnings about it.
+            it.jvmArgs("-XX:+EnableDynamicAgentLoading")
+            if (JavaVersion.current() >= JavaVersion.VERSION_24) {
+                it.jvmArgs("--sun-misc-unsafe-memory-access=allow")
+            }
+        }
+    }
 }
 
 room3 {
@@ -68,7 +78,7 @@ room3 {
 
 kotlin {
     compilerOptions {
-        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4
+        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_5
         jvmTarget = JvmTarget.fromTarget("21")
         freeCompilerArgs = listOf("-Xannotation-default-target=param-property")
     }
@@ -121,6 +131,8 @@ dependencies {
     implementation(libs.dagger.android)
     ksp(libs.dagger.compiler)
     ksp(libs.hilt.compiler)
+    // Hilt 2.61 can't read Kotlin 2.5 metadata by itself
+    ksp(libs.kotlin.metadata.jvm)
     // Palette
     implementation(libs.androidx.palette.ktx)
     // Navigation 3
@@ -142,4 +154,6 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    testImplementation(libs.coroutine.test)        // new
+    testImplementation(libs.mockk)
 }
