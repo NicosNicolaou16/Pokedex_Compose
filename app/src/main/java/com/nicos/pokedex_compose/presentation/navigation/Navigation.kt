@@ -9,8 +9,10 @@ import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import com.nicos.pokedex_compose.presentation.navigation.navigation_3.Navigator
@@ -36,6 +38,10 @@ fun Navigation(changeSystemBarStyle: (SystemBarStyle) -> Unit) {
             onBack = {
                 navigator.goBack()
             },
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator()
+            ),
             sceneStrategies = listOf(listDetailStrategy),
             entryProvider = entryProvider {
                 entry<PokemonList>(
