@@ -182,7 +182,8 @@ fun SharedTransitionScope.ImageAndName(
             )
             Spacer(modifier = Modifier.padding(top = 15.dp))
             Text(
-                text = pokemonDetailsDataModel.name?.upperCaseFirstLetter() + " " + pokemonDetailsDataModel.weight + stringResource(
+                text = pokemonDetailsDataModel.name?.upperCaseFirstLetter() + " " + (pokemonDetailsDataModel.weight
+                    ?: 0) / 10.0 + stringResource(
                     com.nicos.pokedex_compose.R.string.kg
                 ),
                 style = TextStyle(color = Color.White, fontSize = 21.sp),
