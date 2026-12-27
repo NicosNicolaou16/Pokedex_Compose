@@ -44,6 +44,9 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace
 
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
       - name: Upload test report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
