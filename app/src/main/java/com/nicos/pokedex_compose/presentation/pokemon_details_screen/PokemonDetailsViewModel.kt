@@ -58,6 +58,8 @@ class PokemonDetailsViewModel @Inject constructor(
         pokemonDetailsRepository.offline(name).collect { resource ->
             when (resource) {
                 is Resource.Success -> {
+                    // Nothing is cached yet, so wait for the network
+                    if (resource.data == null) return@collect
                     PokemonDetailsDataModel.createPokemonDetailsDataModel(
                         resource.data,
                         imageUrl = imageUrl
